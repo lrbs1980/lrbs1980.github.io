@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'; object-src 'self' data:; base-uri 'none'">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formulário de inscrição da Maratona de Gaza 2027, com cálculo de IMC.">
+  <title>Inscrições | Maratona de Gaza 2027</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <!-- Bootstrap primeiro, estilo próprio depois: o último vence a cascata -->
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="js/inscricao.js" defer></script>
+</head>
+<body><div style="text-align:center;padding:10px;background:#191b20;color:white;font:15px/1.4 system-ui"><a href="../index.html#projetos" style="color:white;font-weight:bold">Voltar ao portfólio</a> &nbsp; · &nbsp; Evento fictício. Use dados de teste.</div>
+  <header class="cabecalho">
+    <nav class="navbar navbar-expand-lg navbar-dark container" aria-label="Menu principal">
+      <a class="navbar-brand" href="index.html">
+        <img class="logo" src="img/logo.svg" alt="Logotipo da Maratona de Gaza" width="48" height="48">
+        <span class="marca-nome">Maratona de Gaza <small>Corrida da Memória · 2027</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+              aria-controls="menu" aria-expanded="false" aria-label="Abrir o menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="inscricoes.html" aria-current="page">Inscrições</a></li>
+          <li class="nav-item"><a class="nav-link" href="cidade.html">A Cidade</a></li>
+          <li class="nav-item"><a class="nav-link" href="proximas-maratonas.html">Próximas Maratonas</a></li>
+          <li class="nav-item"><a class="nav-link" href="termo.html">Termo de Responsabilidade</a></li>
+          <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="titulo-pagina">
+        <h1>Inscrições</h1>
+        <p class="subtitulo">Todos os campos são obrigatórios. O regulamento só aceita atletas com IMC (índice
+          de massa corporal) entre 17 e 35.</p>
+      </div>
+
+      <section class="secao pt-0" aria-labelledby="titulo-form">
+        <h2 class="visually-hidden" id="titulo-form">Formulário de inscrição</h2>
+
+        <!-- novalidate: desliga os balões do navegador; a crítica é feita em js/inscricao.js -->
+        <form class="formulario needs-validation" id="form-inscricao" novalidate>
+          <fieldset class="row g-3">
+            <legend>Dados do atleta</legend>
+
+            <div class="col-12">
+              <label class="form-label" for="nome">Nome completo</label>
+              <input class="form-control" type="text" id="nome" value="Atleta Exemplo" autocomplete="off" readonly name="nome" required>
+              <div class="invalid-feedback">Informe o nome completo.</div>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label" for="endereco">Endereço</label>
+              <input class="form-control" type="text" id="endereco" value="Rua de Teste, 123" autocomplete="off" readonly name="endereco"
+                     required>
+              <div class="invalid-feedback">Informe o endereço.</div>
+            </div>
+
+            <div class="col-md-8">
+              <label class="form-label" for="filiacao">Filiação</label>
+              <input class="form-control" type="text" id="filiacao" value="Família Exemplo" autocomplete="off" readonly name="filiacao" required
+                     aria-describedby="filiacao-ajuda">
+              <div class="form-text" id="filiacao-ajuda">Nome da mãe, do pai ou do responsável.</div>
+              <div class="invalid-feedback">Informe a filiação.</div>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label" for="nascimento">Data de nascimento</label>
+              <input class="form-control" type="date" id="nascimento" value="1990-01-01" autocomplete="off" readonly name="nascimento" required>
+              <div class="invalid-feedback">Informe uma data de nascimento válida.</div>
+            </div>
+          </fieldset>
+
+          <fieldset class="row g-3 mt-2">
+            <legend>Prova e condição física</legend>
+
+            <div class="col-md-4">
+              <label class="form-label" for="prova">Prova</label>
+              <select class="form-select" id="prova" name="prova" required>
+                <option value="">Escolha a distância</option>
+                <option>Maratona (42,195 km)</option>
+                <option>Meia maratona (21,1 km)</option>
+                <option>Corrida da Cidade Velha (10 km)</option>
+              </select>
+              <div class="invalid-feedback">Escolha uma prova.</div>
+            </div>
+
+            <div class="col-6 col-md-4">
+              <label class="form-label" for="peso">Peso (kg)</label>
+              <input class="form-control" type="number" id="peso" value="65" autocomplete="off" name="peso" min="30" max="250" step="0.1"
+                     inputmode="decimal" placeholder="Ex.: 70" required>
+              <div class="invalid-feedback" id="peso-erro">Informe o peso em quilos.</div>
+            </div>
+
+            <div class="col-6 col-md-4">
+              <label class="form-label" for="altura">Altura (m)</label>
+              <input class="form-control" type="number" id="altura" value="1.70" autocomplete="off" name="altura" min="1" max="2.5" step="0.01"
+                     inputmode="decimal" placeholder="Ex.: 1.75" required>
+              <div class="invalid-feedback">Informe a altura em metros, entre 1,00 e 2,50.</div>
+            </div>
+
+            <div class="col-12">
+              <!-- aria-live: o leitor de tela anuncia quando o IMC muda -->
+              <div id="imc-quadro" aria-live="polite">
+                <span>IMC</span>
+                <output id="imc-valor" for="peso altura">--</output>
+                <p id="imc-mensagem">Informe peso e altura para calcular o IMC.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <p class="mt-3">Ao enviar, você declara ter lido o
+            <a href="termo.html">Termo de Responsabilidade</a>.</p>
+          <button class="botao-principal" type="submit">Enviar inscrição</button>
+          <div id="resultado" role="status"></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <p>&copy; 2026 Maratona de Gaza &ndash; Corrida da Memória. Evento fictício: projeto final da disciplina
+        Introdução ao Desenvolvimento Web.</p>
+      <p>Site concluído em <time datetime="2026-11-12">12 de novembro de 2026</time>.</p>
+    </div>
+  </footer>
+</body>
+</html>
+

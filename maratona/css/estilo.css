@@ -1,0 +1,745 @@
+/* ==========================================================================
+   Maratona de Gaza - Corrida da Memória
+   Folha de estilos própria. O Bootstrap (vendor/bootstrap.min.css) é carregado
+   ANTES deste arquivo; em caso de empate, o que está aqui vence a cascata.
+   Organização: 1. variáveis  2. base  3. cabeçalho  4. banner e regressiva
+   5. slider  6. percurso  7. galeria e destaque  8. formulários  9. FAQ
+   10. rodapé  11. responsividade (mobile-first, com min-width)
+   ========================================================================== */
+
+/* 1. Variáveis de cor: a paleta inteira do site está aqui ------------------ */
+:root {
+  --tinta: #1c2430;        /* azul-noite: cabeçalho, rodapé, títulos */
+  --areia: #f6f1e7;        /* fundo geral */
+  --areia-escura: #e9e0cf; /* faixas e cartões */
+  --oliva: #4f6132;        /* cor principal (oliveira) */
+  --oliva-escura: #36451f;
+  --terracota: #a8391f;    /* destaque e avisos */
+  --texto: #232a33;
+  --texto-suave: #55606d;
+  --branco: #ffffff;
+}
+
+/* 2. Base ------------------------------------------------------------------ */
+body {
+  display: flex;            /* Flexbox: empurra o rodapé para o fim da tela */
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--areia);
+  color: var(--texto);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  flex: 1;                  /* ocupa o espaço que sobrar entre header e footer */
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--tinta);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--oliva-escura);
+}
+
+a:hover {
+  color: var(--terracota);
+}
+
+.secao {
+  padding: 3rem 0;
+}
+
+.secao-faixa {
+  background-color: var(--areia-escura);
+}
+
+.titulo-pagina {
+  padding: 2.5rem 0 1.5rem;
+  border-bottom: 4px solid var(--oliva);
+  margin-bottom: 2rem;
+}
+
+.subtitulo {
+  color: var(--texto-suave);
+  font-size: 1.1rem;
+  max-width: 46rem;
+}
+
+.botao-principal {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  border: 2px solid var(--terracota);
+  border-radius: 0.4rem;
+  background-color: var(--terracota);
+  color: var(--branco);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.botao-principal:hover,
+.botao-principal:focus {
+  background-color: var(--branco);
+  color: var(--terracota);
+}
+
+.botao-principal:disabled {
+  border-color: var(--texto-suave);
+  background-color: var(--texto-suave);
+  color: var(--branco);
+  cursor: not-allowed;
+}
+
+.aviso-ficticio {
+  border-left: 5px solid var(--terracota);
+  background-color: var(--branco);
+  padding: 1rem 1.25rem;
+}
+
+/* 3. Cabeçalho ------------------------------------------------------------- */
+.cabecalho {
+  background-color: var(--tinta);
+}
+
+.cabecalho .navbar-brand {
+  display: flex;            /* Flexbox: logotipo ao lado do nome */
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--branco);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.cabecalho .logo {
+  width: 48px;
+  height: 48px;
+}
+
+.cabecalho .marca-nome {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.cabecalho .marca-nome small {
+  color: #c9d3b4;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cabecalho .nav-link {
+  color: #e6e9ee;
+  border-bottom: 3px solid transparent;
+}
+
+.cabecalho .nav-link:hover,
+.cabecalho .nav-link:focus {
+  color: var(--branco);
+  border-bottom-color: #c9d3b4;
+}
+
+.cabecalho .nav-link[aria-current="page"] {
+  color: var(--branco);
+  border-bottom-color: var(--terracota);
+  font-weight: 600;
+}
+
+/* 4. Banner e contagem regressiva ----------------------------------------- */
+.banner {
+  display: flex;            /* Flexbox: centraliza o conteúdo do banner */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  padding: 3rem 1rem;
+  /* a camada escura por cima da foto garante a leitura do texto branco */
+  background-image: linear-gradient(rgba(20, 26, 35, 0.72), rgba(20, 26, 35, 0.82)),
+    url("../img/omari-patio.jpg");
+  background-position: center;
+  background-size: cover;
+  color: var(--branco);
+  text-align: center;
+}
+
+.banner h1 {
+  color: var(--branco);
+  font-size: 2.2rem;
+}
+
+.banner-data {
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+}
+
+.banner-lema {
+  max-width: 40rem;
+  color: #e9e0cf;
+}
+
+.regressiva {
+  display: flex;            /* Flexbox: os quatro blocos lado a lado */
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+}
+
+.regressiva-bloco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 4.4rem;        /* no celular os quatro blocos cabem em uma linha */
+  padding: 0.75rem 0.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0.5rem;
+  background-color: rgba(28, 36, 48, 0.75);
+}
+
+.regressiva-numero {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.2rem;
+  font-variant-numeric: tabular-nums; /* dígitos de mesma largura: não "pula" */
+  line-height: 1.1;
+}
+
+.regressiva-rotulo {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* 5. Slider ---------------------------------------------------------------- */
+.slider {
+  position: relative;
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.slider-janela {
+  overflow: hidden;         /* esconde os slides que estão fora da "janela" */
+  border-radius: 0.5rem;
+  background-color: var(--tinta);
+}
+
+.slider-trilho {
+  display: flex;            /* Flexbox: os 5 slides ficam em fila, lado a lado */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transition: transform 0.6s ease; /* é isto que faz a foto "andar" para o lado */
+}
+
+.slide {
+  position: relative;
+  flex: 0 0 100%;           /* cada slide ocupa 100% da janela e não encolhe */
+}
+
+.slide figure {
+  margin: 0;
+}
+
+.slide img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.slide figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 2.5rem 1rem 1rem;
+  background-image: linear-gradient(transparent, rgba(20, 26, 35, 0.92));
+  color: var(--branco);
+}
+
+.slide figcaption strong {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+}
+
+.slide figcaption small {
+  color: #d5dbe3;
+}
+
+.slider-botao {
+  position: absolute;
+  top: 40%;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(28, 36, 48, 0.8);
+  color: var(--branco);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.slider-botao:hover,
+.slider-botao:focus {
+  background-color: var(--terracota);
+}
+
+#slider-anterior {
+  left: 0.5rem;
+}
+
+#slider-proximo {
+  right: 0.5rem;
+}
+
+.slider-pontos {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.slider-ponto {
+  width: 0.9rem;
+  height: 0.9rem;
+  padding: 0;
+  border: 2px solid var(--oliva-escura);
+  border-radius: 50%;
+  background-color: transparent;
+}
+
+.slider-ponto.ativo {
+  background-color: var(--oliva-escura);
+}
+
+/* 6. Distâncias e percurso ------------------------------------------------- */
+.distancias {
+  display: flex;            /* Flexbox: cartões que quebram de linha */
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.distancia {
+  flex: 1 1 14rem;          /* cresce, encolhe e tem base de 14rem */
+  padding: 1.25rem;
+  border-top: 5px solid var(--oliva);
+  border-radius: 0.4rem;
+  background-color: var(--branco);
+}
+
+.distancia-km {
+  color: var(--oliva-escura);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.9rem;
+}
+
+.percurso {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 4px solid var(--oliva);
+}
+
+.percurso-ponto {
+  display: flex;            /* Flexbox: quilômetro à esquerda, texto à direita */
+  gap: 1rem;
+  padding: 0.9rem 0 0.9rem 1rem;
+  border-bottom: 1px solid var(--areia-escura);
+}
+
+.percurso-km {
+  flex: 0 0 4.5rem;
+  color: var(--terracota);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+}
+
+.percurso-texto h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.1rem;
+}
+
+.percurso-texto p {
+  margin: 0;
+}
+
+.situacao {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 1rem;
+  background-color: var(--tinta);
+  color: var(--branco);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+
+.situacao-destruido {
+  background-color: var(--terracota);
+}
+
+.situacao-risco {
+  background-color: #7a5a12;
+}
+
+/* 7. Antes e depois, galeria e foto em destaque ---------------------------- */
+.par {
+  display: flex;            /* Flexbox: "antes" e "depois" lado a lado */
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.par figure {
+  position: relative;
+  flex: 1 1 18rem;
+  margin: 0;
+}
+
+.par img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.4rem;
+  object-fit: cover;
+}
+
+.par figcaption {
+  padding-top: 0.4rem;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.etiqueta {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: 0.3rem;
+  background-color: var(--oliva-escura);
+  color: var(--branco);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.etiqueta-depois {
+  background-color: var(--terracota);
+}
+
+.galeria {
+  display: flex;            /* Flexbox: a grade de miniaturas */
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.galeria li {
+  flex: 1 1 9rem;           /* no mínimo ~9rem; cabem mais por linha em telas largas */
+  max-width: 16rem;
+}
+
+.galeria-item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.galeria-item img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.galeria-item:hover img,
+.galeria-item:focus img {
+  border-color: var(--terracota);
+  transform: scale(1.03);
+}
+
+.galeria-item span {
+  display: block;
+  padding-top: 0.3rem;
+  color: var(--texto);
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+#destaque {
+  width: min(94vw, 60rem);
+  max-height: 94vh;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background-color: var(--tinta);
+  color: var(--branco);
+}
+
+#destaque::backdrop {
+  background-color: rgba(10, 13, 18, 0.88);
+}
+
+#destaque figure {
+  margin: 0;
+}
+
+#destaque-imagem {
+  display: block;
+  width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  background-color: #0e1218;
+}
+
+#destaque figcaption {
+  padding: 0.9rem 1.1rem 0.4rem;
+}
+
+#destaque-credito {
+  display: block;
+  color: #c3cad4;
+  font-size: 0.82rem;
+}
+
+.destaque-controles {
+  display: flex;            /* Flexbox: botões anterior / fechar / próxima */
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem 1rem;
+}
+
+.destaque-controles button {
+  padding: 0.4rem 1rem;
+  border: 1px solid #c3cad4;
+  border-radius: 0.3rem;
+  background-color: transparent;
+  color: var(--branco);
+}
+
+.destaque-controles button:hover,
+.destaque-controles button:focus {
+  border-color: var(--terracota);
+  background-color: var(--terracota);
+}
+
+.creditos {
+  font-size: 0.88rem;
+}
+
+/* 8. Formulários ----------------------------------------------------------- */
+.formulario {
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  background-color: var(--branco);
+}
+
+.formulario legend {
+  color: var(--oliva-escura);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+}
+
+#imc-quadro {
+  display: flex;            /* Flexbox: valor do IMC ao lado da explicação */
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 2px solid var(--areia-escura);
+  border-radius: 0.4rem;
+}
+
+#imc-quadro.imc-ok {
+  border-color: var(--oliva);
+}
+
+#imc-quadro.imc-fora {
+  border-color: var(--terracota);
+}
+
+#imc-valor {
+  flex: 0 0 auto;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+}
+
+#imc-mensagem {
+  flex: 1 1 12rem;
+  margin: 0;
+}
+
+#resultado {
+  margin-top: 1rem;
+}
+
+.termo-pdf {
+  width: 100%;
+  height: 70vh;
+  border: 1px solid var(--texto-suave);
+  border-radius: 0.4rem;
+  background-color: var(--branco);
+}
+
+/* 9. FAQ: pergunta de um jeito, resposta de outro -------------------------- */
+.faq {
+  max-width: 50rem;
+}
+
+.faq dt {
+  position: relative;
+  margin-top: 1.5rem;
+  padding: 0.8rem 1rem 0.8rem 3.2rem;
+  border-radius: 0.4rem 0.4rem 0 0;
+  background-color: var(--oliva-escura);
+  color: var(--branco);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.faq dd {
+  position: relative;
+  margin: 0;
+  padding: 0.9rem 1rem 0.9rem 3.2rem;
+  border: 1px solid var(--areia-escura);
+  border-top: 0;
+  border-radius: 0 0 0.4rem 0.4rem;
+  background-color: var(--branco);
+}
+
+/* a letra "P" (pergunta) e "R" (resposta) vem do CSS, não do HTML */
+.faq dt::before,
+.faq dd::before {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.9rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.7rem;
+  text-align: center;
+}
+
+.faq dt::before {
+  background-color: var(--branco);
+  color: var(--oliva-escura);
+  content: "P";
+}
+
+.faq dd::before {
+  background-color: var(--terracota);
+  color: var(--branco);
+  content: "R";
+}
+
+/* Calendário */
+.calendario caption {
+  caption-side: top;
+  color: var(--texto-suave);
+}
+
+.calendario thead th {
+  background-color: var(--tinta);
+  color: var(--branco);
+}
+
+.linha-destaque td {
+  font-weight: 600;
+}
+
+/* 10. Rodapé --------------------------------------------------------------- */
+.rodape {
+  padding: 1.5rem 0;
+  background-color: var(--tinta);
+  color: #d5dbe3;
+  font-size: 0.9rem;
+}
+
+.rodape-conteudo {
+  display: flex;            /* Flexbox: em coluna no celular, em linha no desktop */
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.rodape p {
+  margin: 0;
+}
+
+.rodape a {
+  color: #c9d3b4;
+}
+
+/* 11. Responsividade (mobile-first: o que está acima vale para o celular;
+       abaixo, os ajustes para telas maiores) ------------------------------- */
+@media (min-width: 576px) {
+  .regressiva {
+    gap: 0.75rem;
+  }
+
+  .regressiva-bloco {
+    min-width: 6.5rem;
+  }
+
+  .regressiva-rotulo {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+  }
+
+  .regressiva-numero {
+    font-size: 3rem;
+  }
+
+  .slide img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (min-width: 768px) {
+  .banner h1 {
+    font-size: 3.2rem;
+  }
+
+  .rodape-conteudo {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .percurso-km {
+    flex-basis: 6rem;
+    font-size: 1.15rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .galeria li {
+    flex-basis: 11rem;
+  }
+}
+
+/* Quem pediu "menos movimento" no sistema não recebe animações */
+@media (prefers-reduced-motion: reduce) {
+  .slider-trilho,
+  .galeria-item img {
+    transition: none;
+  }
+}

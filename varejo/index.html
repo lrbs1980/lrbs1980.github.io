@@ -1,0 +1,20 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Varejo integrado · Luciano Santos</title><link rel="icon" href="../marca.svg"><link rel="stylesheet" href="../estilo.css"></head><body><main class="wrap inner"><header><a href="../index.html" class="brand">lrbs<span>.</span></a><a class="line" href="../index.html#projetos">Voltar ao portfólio</a></header><style>
+.shop{display:grid;grid-template-columns:1.4fr 1fr;gap:1.4rem;margin:2.5rem 0}.box{padding:1.45rem;background:#e7eef4;border-radius:12px}.box h2{margin:0;font-size:1.6rem}
+.product,.amount{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:1rem 0;border-bottom:1px solid #bbc8d3}
+.product span{display:block;font-size:.96rem}.amount b{font-size:1.25rem}.step{display:flex;align-items:center;gap:.6rem}
+.step button{border:1px solid #91a7b9;border-radius:50%;width:36px;height:36px;font:1.3rem Arial}.step button:hover{background:white}.step button:disabled{opacity:.38;cursor:default}.step output{min-width:1.35em;text-align:center}
+.box .btn{width:100%;margin-top:1rem}.box p{font-size:1rem}.reset{text-decoration:underline;padding:.5rem 0}
+#result{font-weight:600;color:#174c40}#result.error{color:#892800}
+@media(max-width:740px){.shop{grid-template-columns:1fr}.box{padding:1rem}}
+</style>
+<div class="eyebrow"><i></i> FGV IDT · Banco de dados</div><h1>Varejo integrado</h1>
+<p>O que acontece se o estoque acabar antes de o cliente confirmar a compra? Experimente pedir quatro cadernos com apenas três disponíveis. A loja deve recusar o pedido inteiro, mesmo que haja outros itens no carrinho.</p>
+<div class="shop"><section class="box"><h2>Loja virtual</h2><div id="items"></div>
+<div class="amount">Total do pedido <b id="total"></b></div><button class="btn" id="buy">Confirmar pedido</button></section>
+<section class="box"><h2>Registro da operação</h2><div class="amount">Pedidos <b id="count">0</b></div><div class="amount">Pontos <b id="points">0</b></div><div class="amount">Vendas <b id="sales">R$ 0,00</b></div><p id="result" role="status">Escolha produtos e confira o estoque após cada compra.</p><button class="reset" id="reset">Reiniciar simulação</button></section></div>
+<p><strong>Demonstração em JavaScript.</strong> Os produtos são fictícios e os pedidos só existem nesta página até você recarregá-la. A cada real inteiro gasto em um pedido, você ganha um ponto.</p>
+<h2>Como funciona o projeto original</h2><p>Criei uma aplicação em Python com Flask sobre um banco SQLite. O cliente pesquisa produtos por marca, monta o carrinho e acompanha os pedidos. Na área interna, um funcionário administra a loja à qual está vinculado. O gerente tem acesso a todas as lojas e pode ajustar pontos.</p>
+<details open><summary>Uma compra, uma transação</summary><p>O servidor inicia a transação com <code>BEGIN IMMEDIATE</code> e confere as quantidades novamente. O pedido, seus itens, a baixa no estoque e os pontos são confirmados juntos. Se faltar um produto, um <code>ROLLBACK</code> desfaz as mudanças.</p></details>
+<details><summary>Seis consultas em SQL</summary><p>O painel lê o mesmo arquivo SQL entregue na disciplina. As consultas mostram lojas por cidade, pedidos por loja, produtos mais vendidos na rede, variedade do catálogo por loja, lojas com mais pedidos e campeões de venda de cada unidade.</p></details>
+<details><summary>Testes e controles de acesso</summary><p>Os dez testes verificam compra, estoque insuficiente, cadastro de dependentes, proteção contra requisições forjadas, senha incorreta, exigência de login, consultas, páginas internas, reposição e isolamento entre lojas.</p></details>
+<script src="loja.js"></script></main></body></html>

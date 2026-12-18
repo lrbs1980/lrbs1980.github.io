@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'; object-src 'self' data:; base-uri 'none'">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hotsite da Maratona de Gaza 2027, corrida fictícia de 42 km por lugares reais da Faixa de Gaza.">
+  <title>Página Inicial | Maratona de Gaza 2027</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <!-- Bootstrap primeiro, estilo próprio depois: o último vence a cascata -->
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="js/regressiva.js" defer></script>
+  <script src="js/slider.js" defer></script>
+</head>
+<body><div style="text-align:center;padding:10px;background:#191b20;color:white;font:15px/1.4 system-ui"><a href="../index.html#projetos" style="color:white;font-weight:bold">Voltar ao portfólio</a> &nbsp; · &nbsp; Evento fictício. Use dados de teste.</div>
+  <header class="cabecalho">
+    <nav class="navbar navbar-expand-lg navbar-dark container" aria-label="Menu principal">
+      <a class="navbar-brand" href="index.html">
+        <img class="logo" src="img/logo.svg" alt="Logotipo da Maratona de Gaza" width="48" height="48">
+        <span class="marca-nome">Maratona de Gaza <small>Corrida da Memória · 2027</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+              aria-controls="menu" aria-expanded="false" aria-label="Abrir o menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html" aria-current="page">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="inscricoes.html">Inscrições</a></li>
+          <li class="nav-item"><a class="nav-link" href="cidade.html">A Cidade</a></li>
+          <li class="nav-item"><a class="nav-link" href="proximas-maratonas.html">Próximas Maratonas</a></li>
+          <li class="nav-item"><a class="nav-link" href="termo.html">Termo de Responsabilidade</a></li>
+          <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="banner" aria-labelledby="titulo-banner">
+      <h1 id="titulo-banner">Maratona de Gaza 2027</h1>
+      <p class="banner-data"><time datetime="2027-03-05T06:00">Sexta-feira, 5 de março de 2027, às 6h</time>
+        · de Beit Hanoun a Rafah</p>
+      <p class="banner-lema">42,195 km por uma cidade que existia. Cada quilômetro passa por um lugar que
+        Gaza perdeu ou tenta salvar.</p>
+
+      <!-- role="timer": avisa aos leitores de tela que isto é um cronômetro -->
+      <div class="regressiva" id="regressiva" role="timer" aria-label="Contagem regressiva para a largada">
+        <div class="regressiva-bloco">
+          <span class="regressiva-numero" id="dias">--</span>
+          <span class="regressiva-rotulo">dias</span>
+        </div>
+        <div class="regressiva-bloco">
+          <span class="regressiva-numero" id="horas">--</span>
+          <span class="regressiva-rotulo">horas</span>
+        </div>
+        <div class="regressiva-bloco">
+          <span class="regressiva-numero" id="minutos">--</span>
+          <span class="regressiva-rotulo">minutos</span>
+        </div>
+        <div class="regressiva-bloco">
+          <span class="regressiva-numero" id="segundos">--</span>
+          <span class="regressiva-rotulo">segundos</span>
+        </div>
+      </div>
+      <p id="regressiva-mensagem">Faltam para a largada.</p>
+
+      <a class="botao-principal" href="inscricoes.html">Quero me inscrever</a>
+    </section>
+
+    <section class="secao" aria-labelledby="titulo-sobre">
+      <div class="container">
+        <h2 id="titulo-sobre">Uma maratona do tamanho de Gaza</h2>
+        <p class="subtitulo">A Faixa de Gaza tem cerca de 41 km de norte a sul: quase exatamente a distância de
+          uma maratona. O percurso atravessa a Faixa inteira e passa por mesquitas, igrejas, museus, escolas,
+          uma universidade e um hospital que foram destruídos ou danificados desde outubro de 2023.</p>
+        <p class="aviso-ficticio"><strong>Esta corrida é fictícia.</strong> O site é um trabalho acadêmico. Os
+          lugares, as datas e os fatos citados são reais, e as fontes estão na página
+          <a href="cidade.html">A Cidade</a>.</p>
+      </div>
+    </section>
+
+    <section class="secao secao-faixa" aria-labelledby="titulo-slider">
+      <div class="container">
+        <h2 id="titulo-slider">Gaza no percurso</h2>
+        <p class="subtitulo">Cinco lugares por onde a corrida passa, como eram antes da guerra.</p>
+
+        <div class="slider" id="slider">
+          <div class="slider-janela">
+            <ul class="slider-trilho" id="slider-trilho">
+            <li class="slide" aria-label="Foto 1 de 5">
+              <figure>
+                <img src="img/omari-antes.jpg" alt="Minarete octogonal da Grande Mesquita Omari sob céu azul">
+                <figcaption><strong>Km 13 · Grande Mesquita Omari</strong>A maior e mais antiga mesquita da Faixa, fotografada em 2022. Bombardeada em dezembro de 2023. <small>Foto: Dan Palraz, 2022, CC BY-SA 4.0.</small></figcaption>
+              </figure>
+            </li>
+            <li class="slide" aria-label="Foto 2 de 5">
+              <figure>
+                <img src="img/pasha-antes.jpg" alt="Palácio de pedra de dois andares com jardim, palmeiras e visitantes">
+                <figcaption><strong>Km 12 · Palácio do Paxá</strong>Museu da cidade, fotografado em 2016. Destruído em 2024. <small>Foto: Ramez Habboub, 2016, CC BY-SA 4.0.</small></figcaption>
+              </figure>
+            </li>
+            <li class="slide" aria-label="Foto 3 de 5">
+              <figure>
+                <img src="img/porfirio-antes.jpg" alt="Fachada de pedra da Igreja de São Porfírio">
+                <figcaption><strong>Km 13,5 · Igreja de São Porfírio</strong>A igreja mais antiga em atividade em Gaza. Um anexo foi atingido em outubro de 2023. <small>Foto: Dan Palraz, 2022, CC BY-SA 4.0.</small></figcaption>
+              </figure>
+            </li>
+            <li class="slide" aria-label="Foto 4 de 5">
+              <figure>
+                <img src="img/porto.jpg" alt="Pôr do sol alaranjado sobre o porto de Gaza, com barcos de pesca">
+                <figcaption><strong>Km 11 · Porto de Gaza</strong>O fim de tarde no porto de pesca, em 2017. <small>Foto: Mohammed Masri, 2017, CC BY-SA 4.0.</small></figcaption>
+              </figure>
+            </li>
+            <li class="slide" aria-label="Foto 5 de 5">
+              <figure>
+                <img src="img/hilarion.jpg" alt="Ruínas de pedra do mosteiro, com arqueólogos trabalhando no chão">
+                <figcaption><strong>Km 21 · Mosteiro de Santo Hilarião</strong>Patrimônio Mundial da UNESCO desde 2024, inscrito também na lista de patrimônio em perigo. <small>Foto: Rizek Abdeljawad, 2023, CC BY-SA 4.0.</small></figcaption>
+              </figure>
+            </li>
+            </ul>
+          </div>
+          <button class="slider-botao" id="slider-anterior" type="button" aria-label="Foto anterior">&#8249;</button>
+          <button class="slider-botao" id="slider-proximo" type="button" aria-label="Próxima foto">&#8250;</button>
+          <div class="slider-pontos" id="slider-pontos"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="titulo-distancias">
+      <div class="container">
+        <h2 id="titulo-distancias">Distâncias</h2>
+        <ul class="distancias">
+          <li class="distancia">
+            <p class="distancia-km">42,195 km</p>
+            <h3>Maratona</h3>
+            <p>De Beit Hanoun, no norte, a Rafah, no sul. Largada às 6h.</p>
+          </li>
+          <li class="distancia">
+            <p class="distancia-km">21,1 km</p>
+            <h3>Meia maratona</h3>
+            <p>De Beit Hanoun ao Mosteiro de Santo Hilarião, em Nuseirat. Largada às 6h30.</p>
+          </li>
+          <li class="distancia">
+            <p class="distancia-km">10 km</p>
+            <h3>Corrida da Cidade Velha</h3>
+            <p>Do porto de Gaza à Grande Mesquita Omari, ida e volta. Largada às 7h.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao secao-faixa" aria-labelledby="titulo-percurso">
+      <div class="container">
+        <h2 id="titulo-percurso">O percurso, quilômetro a quilômetro</h2>
+        <p class="subtitulo">A quilometragem é ilustrativa. A situação de cada lugar foi conferida em novembro
+          de 2026.</p>
+        <ol class="percurso">
+          <li class="percurso-ponto">
+            <span class="percurso-km">Km 0</span>
+            <div class="percurso-texto">
+              <h3>Largada: Beit Hanoun</h3>
+              <p>Cidade no extremo norte da Faixa. Era daqui que partia a Maratona de Gaza organizada pela UNRWA em 2011 e 2012, a prova real que inspira este percurso.</p>
+            </div>
+          </li>
+          <li class="percurso-ponto">
+            <span class="percurso-km">Km 8</span>
+            <div class="percurso-texto">
+              <h3>Universidade Islâmica de Gaza <span class="situacao situacao-destruido">Bombardeada</span></h3>
+              <p>Primeira instituição de ensino superior da Faixa, fundada em 1978. O campus foi bombardeado em 10 de outubro de 2023; Israel afirmou que o local era usado pelo Hamas. A universidade contabilizou 16 prédios e a biblioteca central destruídos. As aulas presenciais voltaram em 30 de novembro de 2025.</p>
+            </div>
+          </li>
+          <li class="percurso-ponto">
+            <span class="percurso-km">Km 9</span>
+            <div class="percurso-texto">
+              <h3>Hospital Al-Shifa <span class="situacao situacao-destruido">Danificado</span></h3>
+              <p>Maior complexo hospitalar da Faixa, fundado em 1946. Foi alvo de incursões militares em novembro de 2023 e em março de 2024. Israel afirmou que o Hamas usava o hospital como centro de comando, alegação contestada por organizações como a Anistia Internacional. Uma unidade reabriu em setembro de 2024.</p>
+            </div>
+          </li>
+          <li class="percurso-ponto">
+            <span class="percurso-km">Km 10</span>
+            <div class="percurso-texto">
+              <h3>Centro Cultural Rashad Shawa <span class="situacao situacao-destruido">Destruído</span></h3>
+              <p>Centro cultural concluído em 1988, com teatro, salas de exposição e biblioteca. Durante a trégua de novembro de 2023, foi encontrado em escombros.</p>
+            </div>
+          </li>
+          <li class="percurso-ponto">
+            <span class="percurso-km">Km 11</span>
+            <div class="percurso-texto">
+              <h3>Porto de Gaza</h3>
+              <p>O porto de pesca era o ponto de encontro da cidade no fim da tarde.</p>
+            </div>
+          </li>
+          <li class="percurso-ponto">
+            <span class="percurso-km">Km 12</span>
+            <div class="percurso-texto">
+              <h3>Palácio do Paxá (Qasr al-Basha) <span class="situacao situacao-destruido">Destruído</span></h3>
+              <p>Sede de governo nos períodos mameluco e otomano, abrigava um museu. Foi destruído em 2024. Do acervo de 17 mil peças, 30 haviam sido recuperadas dos escombros até dezembro de 2025.</p>
+            </div>
+          </li>
+          <li class="percurso-ponto">
+            <span class="percurso-km">Km 12,4</span>
+            <div class="percurso-texto">
+              <h3>Mesquita Sayed al-Hashim <span class="situacao situacao-destruido">Danificada</span></h3>
+              <p>Uma das maiores e mais antigas mesquitas de Gaza. Segundo a tradição, guarda o túmulo de Hashim, bisavô do profeta Maomé. Foi danificada por um ataque aéreo em outubro de 2023.</p>
+            </div>
+          </li>
+          <li class="percurso-ponto">
+            <span class="percurso-km">Km 13</span>
+            <div class="percurso-texto">
+              <h3>Grande Mesquita Omari <span class="situacao situacao-destruido">Destruída</span></h3>
+              <p>A maior e mais antiga mesquita da Faixa, erguida no lugar de uma igreja bizantina do século V. Foi bombardeada em dezembro de 2023: a maior parte desabou e o minarete ficou parcialmente destruído. Desde o cessar-fogo de janeiro de 2025, moradores e voluntárias trabalham para recuperar o que restou, inclusive os livros da biblioteca.</p>
+            </div>
+          </li>
+          <li class="percurso-ponto">
+            <span class="percurso-km">Km 13,2</span>
+            <div class="percurso-texto">
+              <h3>Hammam al-Samra <span class="situacao situacao-destruido">Destruído</span></h3>
+              <p>Último banho público tradicional em funcionamento em Gaza, três metros abaixo do nível da rua. Foi destruído por um ataque aéreo em dezembro de 2023.</p>
+            </div>
+          </li>
+          <li class="percurso-ponto">
+            <span class="percurso-km">Km 13,5</span>
+            <div class="percurso-texto">
+              <h3>Igreja de São Porfírio <span class="situacao situacao-destruido">Anexo atingido</span></h3>
+              <p>Igreja ortodoxa grega, a mais antiga em atividade na cidade. Em 19 de outubro de 2023, um ataque aéreo atingiu um prédio do complexo onde famílias estavam abrigadas e matou 18 civis. O templo em si não foi danificado.</p>
+            </div>
+          </li>
+          <li class="percurso-ponto">
+            <span class="percurso-km">Km 14</span>
+            <div class="percurso-texto">
+              <h3>Escola al-Tabi'in <span class="situacao situacao-destruido">Atingida</span></h3>
+              <p>Escola que servia de abrigo a famílias deslocadas. Em 10 de agosto de 2024, foi atingida na hora da oração da madrugada. As autoridades de saúde palestinas registraram ao menos 80 mortos; a Defesa Civil de Gaza, 93. O exército israelense disse ter mirado um centro de comando do Hamas e contestou os números. A organização Save the Children considerou o ataque o mais letal a uma escola desde outubro de 2023.</p>
+            </div>
+          </li>
+          <li class="percurso-ponto">
+            <span class="percurso-km">Km 21</span>
+            <div class="percurso-texto">
+              <h3>Tell Umm Amer, o Mosteiro de Santo Hilarião <span class="situacao situacao-risco">Patrimônio em perigo</span></h3>
+              <p>Sítio arqueológico em Nuseirat, com um mosteiro fundado no século IV. Em julho de 2024, a UNESCO o inscreveu ao mesmo tempo na lista do Patrimônio Mundial e na lista do Patrimônio Mundial em Perigo. É a chegada da meia maratona.</p>
+            </div>
+          </li>
+          <li class="percurso-ponto">
+            <span class="percurso-km">Km 25</span>
+            <div class="percurso-texto">
+              <h3>Escola Khadija, em Deir al-Balah <span class="situacao situacao-destruido">Atingida</span></h3>
+              <p>Escola feminina que abrigava famílias deslocadas. Em 26 de julho de 2024, um ataque aéreo matou ao menos 30 pessoas, sete delas menores de idade, e feriu mais de 100, segundo as autoridades de saúde de Gaza.</p>
+            </div>
+          </li>
+          <li class="percurso-ponto">
+            <span class="percurso-km">Km 33</span>
+            <div class="percurso-texto">
+              <h3>Castelo de Barquq, em Khan Younis <span class="situacao situacao-destruido">Danificado</span></h3>
+              <p>Caravançarai fortificado de 1387 que deu nome à cidade de Khan Younis. Está entre os sítios com danos verificados pela UNESCO.</p>
+            </div>
+          </li>
+          <li class="percurso-ponto">
+            <span class="percurso-km">Km 42,195</span>
+            <div class="percurso-texto">
+              <h3>Chegada: Rafah</h3>
+              <p>Cidade no extremo sul da Faixa, na fronteira com o Egito. A prova termina onde terminava a maratona da UNRWA.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="mt-4"><a class="botao-principal" href="cidade.html">Ver as fotos de antes e depois</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <p>&copy; 2026 Maratona de Gaza &ndash; Corrida da Memória. Evento fictício: projeto final da disciplina
+        Introdução ao Desenvolvimento Web.</p>
+      <p>Site concluído em <time datetime="2026-12-09">09 de dezembro de 2026</time>.</p>
+    </div>
+  </footer>
+</body>
+</html>
+
